@@ -1,0 +1,67 @@
+{
+  "name": "dsh-classroom-assistant",
+  "version": "0.9.0",
+  "description": "Classroom workspace for DeepSeek Harness: live transcription, rolling notes and Q&A, local incremental mind maps, evidence-linked review, and a dated lecture library.",
+  "license": "MIT",
+  "author": "Classroom Assistant contributors",
+  "homepage": "https://github.com/classroom-assistant-dsh/dsh-classroom-assistant#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/classroom-assistant-dsh/dsh-classroom-assistant.git"
+  },
+  "bugs": {
+    "url": "https://github.com/classroom-assistant-dsh/dsh-classroom-assistant/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "classroom-assistant",
+    "lecture-notes",
+    "mind-map",
+    "learning"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "workspace.html",
+    "mindmap.html",
+    "mindmap-engine.mjs",
+    "learning-core.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "locale/en.json",
+    "locale/zh.json",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "scripts": {
+    "build": "node build-workspace.mjs",
+    "test": "node selftest.mjs",
+    "test:ui": "node tests/v090-ui-harness.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

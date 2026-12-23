@@ -1,0 +1,269 @@
+{
+  "harness": "v090-ui-harness@1",
+  "runId": "70174cd9-860b-45a5-8eac-26a4a216d5ff",
+  "build": {
+    "file": ".\\workspace.html",
+    "bytes": 360902,
+    "mtime": "2026-12-23T02:23:21.375Z",
+    "sha256": "043b989f68e815d7cf05c7c69f032d049e796c682dfbbf706a74e254d9ef6c57"
+  },
+  "startedAt": "2026-12-23T03:23:48.782Z",
+  "anchorNow": 1797991200000,
+  "syntheticOnly": true,
+  "results": [
+    {
+      "name": "fixture: two synthetic classes, required public/raw shapes, old + new graphs",
+      "ok": true,
+      "ms": 0,
+      "detail": "A 18 formal nodes / B 16; raw legacy graph kept; 4 versions each"
+    },
+    {
+      "name": "isolation: mock on ephemeral loopback port, fresh Edge profile, no request leaves mock origin",
+      "ok": true,
+      "ms": 1,
+      "detail": "port 53358; profile classroom-v090-edge-3eGN70"
+    },
+    {
+      "name": "initial review: title, 5-section content, short formal nodes, mastery mix, answers hidden",
+      "ok": true,
+      "ms": 217,
+      "detail": "18 formal nodes, 4 quiz cards, q1 mastered / q2-q3 not / q4 untouched; answers hidden"
+    },
+    {
+      "name": "map header count: #nodeCount matches the formal map (17 non-root nodes)",
+      "ok": true,
+      "ms": 1,
+      "detail": "header and footer both report 17 non-root formal nodes"
+    },
+    {
+      "name": "old summary compatibility: notes tab still shows legacy summary, then back to review",
+      "ok": true,
+      "ms": 40,
+      "detail": "legacy summary readable; new review restored"
+    },
+    {
+      "name": "hidden answers + quiz result: reveal q2, record “还不熟”, state/streak updated",
+      "ok": true,
+      "ms": 335,
+      "detail": "q2 attempts 2→3, streak 2→0"
+    },
+    {
+      "name": "“一分钟” mode shows short essentials and can open full review",
+      "ok": true,
+      "ms": 32,
+      "detail": "minute shows conclusion only; returns to full review"
+    },
+    {
+      "name": "背诵自测 mode: cues, all hidden, reveal/收起, exit back to review",
+      "ok": true,
+      "ms": 234,
+      "detail": "recall hides all, reveals q4, progress 1/4, collapse resets, exits cleanly"
+    },
+    {
+      "name": "review filters: 全部 / 只看必点 / 只练自测",
+      "ok": true,
+      "ms": 30,
+      "detail": "key filter, quiz filter, all restored"
+    },
+    {
+      "name": "details accordion: initially collapsed, summary expands body, second click collapses",
+      "ok": true,
+      "ms": 15,
+      "detail": "body rendered only after summary click; collapsing works"
+    },
+    {
+      "name": "appearance: 4 themes through menu with dataset/attribute/localStorage state",
+      "ok": true,
+      "ms": 204,
+      "detail": "amber → blue → night → teal, each persisted in localStorage"
+    },
+    {
+      "name": "appearance: 3 layouts change real pane sizes, dataset/class and localStorage",
+      "ok": true,
+      "ms": 336,
+      "detail": "split 415/677 → notes 1102/0 → map 0/1102"
+    },
+    {
+      "name": "appearance: font-size 80–140% step 5, reset via percent, read scale applied",
+      "ok": true,
+      "ms": 76,
+      "detail": "100→105→140→80→100; step buttons disable at bounds; percent click resets"
+    },
+    {
+      "name": "reading outline: current section highlight tracks jump, toggle hides/restores",
+      "ok": true,
+      "ms": 783,
+      "detail": "outline 8 links; jump to 自测题 highlights it; hide/show works"
+    },
+    {
+      "name": "map search: multi-hit “电位”, next/prev/clear, zero-result message, no root hit",
+      "ok": true,
+      "ms": 291,
+      "detail": "hits k2,k21,k22 — first/next/prev/clear + empty message"
+    },
+    {
+      "name": "map fold: fold one branch removes descendants; expand all restores",
+      "ok": true,
+      "ms": 13,
+      "detail": "18 → 15 nodes folded → 18 restored"
+    },
+    {
+      "name": "map detail drawer: node and relation, breadcrumb, detail body, detail reminder, close",
+      "ok": true,
+      "ms": 170,
+      "detail": "k1 shows linked detail + relation 包括; closing drawer works"
+    },
+    {
+      "name": "glossary: add a local term, edit its note, delete with inline confirm",
+      "ok": true,
+      "ms": 607,
+      "detail": "add → update → remove (4 → 5 → 4) with state round-trips"
+    },
+    {
+      "name": "knowledge search: 胆碱酯酶 → B only, 全或无 → both, 反射弧 → A, nonsense → empty",
+      "ok": true,
+      "ms": 1807,
+      "detail": "1/2/1/0 course results as expected; modal closes"
+    },
+    {
+      "name": "reminders list: 5 rows, 3 due, mastered/recheck tags; result remembered updates row and state",
+      "ok": true,
+      "ms": 28,
+      "detail": "due 3/5; row tags correct; intervalIndex 2→3"
+    },
+    {
+      "name": "reminder toggle in review: add kp2 then remove it via the same chip",
+      "ok": true,
+      "ms": 234,
+      "detail": "added rem-mock-2 (1-day interval), toggled off and removed"
+    },
+    {
+      "name": "class switch to 化学突触传递: 16 formal nodes, own quiz states, title/body update",
+      "ok": true,
+      "ms": 113,
+      "detail": "B switched: 16 nodes, q1 mastered, q2 unmastered, q3 no state"
+    },
+    {
+      "name": "return to A, history modal: 4 versions + 3 revisions, preview old model version",
+      "ok": true,
+      "ms": 887,
+      "detail": "4 versions / 3 revisions; old model preview shows its own conclusion"
+    },
+    {
+      "name": "manual edit: conclusion field saves new version + revision, DOM updates, old value recorded",
+      "ok": true,
+      "ms": 401,
+      "detail": "edited conclusion; 35 editable fields; versions 4→5, revisions 3→4"
+    },
+    {
+      "name": "restore: choose old model from history, confirm, new restore version appended + rendered",
+      "ok": true,
+      "ms": 232,
+      "detail": "v-neuro-model → v-mock-5; activeReview version switched; quiz state cleared"
+    },
+    {
+      "name": "export modal + print window: defaults, details toggle, popup content includes current review",
+      "ok": true,
+      "ms": 514,
+      "detail": "popup 5840 chars: current conclusion, key point, quiz question+answer, details appendix, outline/marks headings"
+    },
+    {
+      "name": "responsive smoke at 960×1000: no page error, toolbars still rendered, no overflow",
+      "ok": true,
+      "ms": 890,
+      "detail": "scrollWidth-window.innerWidth=0px at 960px (legacy desktop min-width); screenshot saved"
+    },
+    {
+      "name": "isolation + stability: no external requests, page errors, or unmocked API paths",
+      "ok": true,
+      "ms": 1,
+      "detail": "45 page requests all on ephemeral mock; 10 state polls; 11 store actions; 0 errors"
+    }
+  ],
+  "shots": [
+    {
+      "name": "01-review-1440x1000.png",
+      "file": ".\\tests\\v090-fixtures\\output\\01-review-1440x1000.png"
+    },
+    {
+      "name": "02-quiz-revealed.png",
+      "file": ".\\tests\\v090-fixtures\\output\\02-quiz-revealed.png"
+    },
+    {
+      "name": "03-recall-mode.png",
+      "file": ".\\tests\\v090-fixtures\\output\\03-recall-mode.png"
+    },
+    {
+      "name": "06-theme-night.png",
+      "file": ".\\tests\\v090-fixtures\\output\\06-theme-night.png"
+    },
+    {
+      "name": "04-layout-notes.png",
+      "file": ".\\tests\\v090-fixtures\\output\\04-layout-notes.png"
+    },
+    {
+      "name": "05-layout-map.png",
+      "file": ".\\tests\\v090-fixtures\\output\\05-layout-map.png"
+    },
+    {
+      "name": "07-map-detail.png",
+      "file": ".\\tests\\v090-fixtures\\output\\07-map-detail.png"
+    },
+    {
+      "name": "08-knowledge-search.png",
+      "file": ".\\tests\\v090-fixtures\\output\\08-knowledge-search.png"
+    },
+    {
+      "name": "09-history-modal.png",
+      "file": ".\\tests\\v090-fixtures\\output\\09-history-modal.png"
+    },
+    {
+      "name": "09-history-modal.png",
+      "file": ".\\tests\\v090-fixtures\\output\\09-history-modal.png"
+    },
+    {
+      "name": "10-export-modal.png",
+      "file": ".\\tests\\v090-fixtures\\output\\10-export-modal.png"
+    },
+    {
+      "name": "11-narrow-960x1000.png",
+      "file": ".\\tests\\v090-fixtures\\output\\11-narrow-960x1000.png"
+    }
+  ],
+  "isolation": {
+    "mockOrigin": "http://127.0.0.1:53358/workspace.html",
+    "environment": "synthetic-only / ephemeral loopback mock / fresh Edge temp profile",
+    "externalRequests": 0,
+    "pageErrors": {
+      "exceptions": [],
+      "evalErrors": [],
+      "logErrors": [],
+      "consoleErrors": []
+    },
+    "unknownRequests": [],
+    "requestsTotal": 45,
+    "actions": [
+      "quiz",
+      "glossary",
+      "glossary",
+      "glossary",
+      "reminder-result",
+      "reminder-add",
+      "reminder-remove",
+      "select",
+      "select",
+      "edit",
+      "restore"
+    ]
+  },
+  "cleanup": {
+    "browserClosed": true,
+    "mockClosed": true,
+    "profileRemoved": true,
+    "screenshotsRemoved": 11,
+    "screenshotsKept": 0
+  },
+  "finishedAt": "2026-12-23T03:23:58.314Z",
+  "passed": 28,
+  "failed": 0
+}

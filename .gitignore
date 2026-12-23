@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.env
+.env.*
+*.tgz
+.DS_Store
+Thumbs.db
+tests/v090-fixtures/output/*.png

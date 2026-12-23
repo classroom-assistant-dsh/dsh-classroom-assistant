@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Classroom assistant",
+    "description": "A classroom workspace with cloud speech recognition, rolling notes and lecture Q&A. Mind maps grow incrementally in local Ollama, link both ways with the notes, and keep important and review marks in local dated lecture records. Requires a signed-in DeepSeek account and qwen3.5:2b for local maps."
+  }
+}

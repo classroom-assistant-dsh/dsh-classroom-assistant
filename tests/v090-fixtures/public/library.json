@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "items": [
+    {
+      "id": "cloud-syn-b2-synapse",
+      "title": "化学突触传递",
+      "originalTitle": "化学突触传递（合成样课）",
+      "createdAt": 1797487200000,
+      "savedAt": 1797732900000,
+      "durationSec": 1220,
+      "transcriptCount": 10,
+      "chars": 591,
+      "summaryChars": 192,
+      "nodes": 5,
+      "marked": 3,
+      "current": false
+    },
+    {
+      "id": "cloud-syn-a1-neuro",
+      "title": "神经调节基础",
+      "originalTitle": "神经调节基础（合成样课）",
+      "createdAt": 1797296400000,
+      "savedAt": 1797564000000,
+      "durationSec": 1500,
+      "transcriptCount": 12,
+      "chars": 599,
+      "summaryChars": 194,
+      "nodes": 5,
+      "marked": 4,
+      "current": true
+    }
+  ],
+  "current": "cloud-syn-a1-neuro"
+}

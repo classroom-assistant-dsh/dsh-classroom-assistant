@@ -1,0 +1,98 @@
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brandMark"><span class="spark">✦</span></div>
+      <div class="brandText"><h2 class="brandName">课堂助教</h2><div class="brandSub">听见课堂 · 留下知识</div></div>
+      <span class="cloudBadge">DSH 云端</span>
+    </div>
+    <button id="startBtn" class="startBtn" type="button"><span class="recordIcon"><i></i></span><span id="startLabel">开始听课</span><span class="startArrow">→</span></button>
+    <div id="startSub" class="startSub">麦克风 → 云端语音识别</div>
+    <label class="searchBox"><span>⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="搜索课堂标题或日期" aria-label="搜索课堂标题或日期"></label>
+    <div class="libraryHead"><b>我的课堂</b><span id="libraryCount">0 节</span></div>
+    <div id="libraryList" aria-label="已保存的课堂"></div>
+    <div class="sidebarFooter">
+      <div class="statusLine"><i id="sideStatusIcon"></i><span id="sideStatusText">准备就绪</span></div>
+      <div class="footerSub">按日期回看完整总结与导图。节点上的重点、待复习标记只保存在本机。</div>
+      <div class="mockLabel">实时课堂优先 · 原始音频不落盘</div>
+      <div id="sidebarEngine" class="mockLabel">语音：DeepSeek ASR · 导图：Ollama</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><button type="button" class="back" aria-label="返回我的课堂" title="在左侧选择课堂"><span>←</span></button><span>我的课堂</span><span>›</span><span id="crumbTitle">实时课堂</span></div>
+      <div id="appearanceControls" class="wa-controls"></div>
+      <div class="topRight">
+        <span class="savedState"><i></i><span id="savedText">数据仅保存在本机</span></span>
+        <span class="designBadge">把一节课，看成一幅图</span>
+      </div>
+    </header>
+    <div id="connection" class="connection" role="alert" hidden><span id="connectionText">正在连接本机课堂服务…</span><button id="retryConnection" type="button">重新连接</button></div>
+    <div id="workspaceNotice" class="workspaceNotice" role="status" hidden></div>
+    <div class="content">
+      <div class="sessionHead">
+        <div>
+          <div id="sessionDate" class="date">尚未开始课堂</div>
+          <h1 id="sessionTitle">准备好，听见一堂好课</h1>
+          <div class="subtitle"><span id="subtitle">开始听课后，这里会按日期保存完整总结和思维导图。</span></div>
+        </div>
+        <div class="actions">
+          <span id="statusPill" class="donePill ready"><i id="statusIcon">✓</i><span id="statusText">准备就绪</span></span>
+          <button id="updateBtn" type="button" class="btn light" title="只更新云端滚动笔记；思维导图仍按本机增量生成">更新总结</button>
+          <button id="askBtn" type="button" class="btn primary">向助教追问 →</button>
+        </div>
+      </div>
+      <div id="learningToolbar" class="learningToolbar" role="toolbar" aria-label="学习与复习工具"></div>
+      <div id="dataNotice" class="dataNotice" hidden></div>
+      <div class="workspace">
+        <section class="notesPane">
+          <div class="paneHead">
+            <div class="paneTabs" role="tablist" aria-label="学习复习、随堂速记与追问">
+              <button id="reviewTab" role="tab" aria-selected="false" aria-controls="learningReviewPane" type="button">学习复习</button>
+              <button id="notesTab" class="active" role="tab" aria-selected="true" aria-controls="notesBody" type="button"><span id="notesTitle">随堂速记</span></button>
+              <button id="qaTab" role="tab" aria-selected="false" aria-controls="qaPane" type="button">向助教追问</button>
+            </div>
+            <span id="notesMeta" class="lr-notesMeta"><span id="summaryState">等待开始</span><span id="summaryChars"></span></span>
+          </div>
+          <div id="learningReviewPane" class="learningReviewPane" role="tabpanel" aria-labelledby="reviewTab" tabindex="0" hidden></div>
+          <div id="notesBody" class="notesBody" role="tabpanel" aria-labelledby="notesTitle" tabindex="0"></div>
+          <button id="scrollHint" class="scrollHint" type="button" hidden>↓ 继续向下读</button>
+          <div id="qaPane" role="tabpanel" aria-label="向助教追问" hidden>
+            <div id="qaList" aria-live="polite"></div>
+            <form id="qaForm">
+              <textarea id="qaInput" rows="2" maxlength="2000" placeholder="就这堂课提问，例如：刚才讲的两种方式有什么区别？" aria-label="向课堂助教提问" disabled></textarea>
+              <button id="qaSubmit" type="submit" disabled>提问</button>
+            </form>
+            <div class="qaFoot">只根据本课内容回答；转写有误时请以老师原话和教材为准。</div>
+          </div>
+        </section>
+
+        <section class="mapPane">
+          <div class="mapHead paneHead">
+            <span class="paneIcon map">⌘</span><span class="paneTitle">思维导图</span><span class="linkPill">↔ 与总结联动</span>
+            <span id="nodeCount" class="paneCount">0 个知识点</span>
+            <span id="engineLabel" class="engineLabel">本机增量 · 逐步生长</span>
+            <button id="drawBtn" class="drawBtn" type="button" title="立即绘制会用云端模型重新整理整张导图；按节奏自动与收尾仍用本机模型">立即绘制</button>
+            <div class="zoomBox"><button id="zoomOut" class="minus" type="button" aria-label="缩小导图" title="缩小">−</button><button id="zoomIn" type="button" aria-label="放大导图" title="放大">＋</button><button id="fit" class="fit" type="button" title="适配整个画面">适配</button></div>
+          </div>
+          <div id="learningMapTools" class="learningMapTools"></div>
+          <div id="mapCanvas" class="canvas">
+            <div id="mapWorld" class="world"><svg id="mapWires" aria-hidden="true"></svg><div id="mapNodes"></div></div>
+            <div id="mapHint" class="mapHint" title="工具栏可缩放或适配。点击节点，总结会跳到对应位置；点击总结条目，导图会定位到对应知识点。悬停节点可标为重点或待复习；放大后更容易操作。">拖动平移 · 滚轮缩放 · 点节点定位 · 悬停标重点/待复习</div>
+            <div id="mapEmpty" class="mapEmpty">
+              <div id="mapEmptyIcon" class="mapEmptyIcon">✧</div><h2 id="mapEmptyTitle">导图会随课堂慢慢生长</h2><p id="mapEmptyText">开始听课后，第一段转写会先长出一幅小图；之后每五分钟，本机小模型只整理新增内容。</p><div id="mapLoading" class="mapLoading" hidden></div>
+            </div>
+            <div id="mapStatus" class="mapBadge"><i></i><span id="mapStatusText">等待课堂</span></div>
+            <aside id="sourceDrawer" class="sourceDrawer" aria-label="相关原文" hidden>
+              <div class="drawerHead"><span>⌕</span><strong id="drawerTitle">相关原文</strong><button id="drawerClose" class="drawerClose" type="button" aria-label="关闭相关原文">✕</button></div>
+              <div class="drawerNote">以下是本课云端转写中的相关片段，保留课堂原话，语音识别可能有误。</div>
+              <div id="segList" class="segList"></div>
+            </aside>
+          </div>
+          <div class="linkbar"><span class="linkIcon">↔</span><div id="linkMain" class="linkMain">点击导图节点定位总结；点击总结里的小条，导图也会跟着选中。</div><div id="linkOrigin" class="linkOrigin" hidden><button id="originBtn" class="timeChip" type="button" title="查看这个知识点在课堂中的原文"><span id="originTime">00:00</span></button><button id="openOrigin" class="openOrigin" type="button">看原文</button></div></div>
+        </section>
+      </div>
+      <div id="learningLayer"></div>
+    </div>
+  </main>
+</div>

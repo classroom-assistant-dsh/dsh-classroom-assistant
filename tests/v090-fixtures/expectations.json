@@ -1,0 +1,303 @@
+{
+  "schema": "v090-fixture-expectations@1",
+  "synthetic": true,
+  "anchorNow": "2026-12-23T02:00:00.000Z",
+  "courses": {
+    "cloud-syn-a1-neuro": {
+      "title": "神经调节基础",
+      "originalTitle": "神经调节基础（合成样课）",
+      "transcripts": 12,
+      "transcriptChars": 599,
+      "generatedAt": 1797298320000,
+      "updatedAt": 1797564000000,
+      "activeVersionId": "v-neuro-manual-3",
+      "activeVersionIndex": 3,
+      "versionIds": [
+        "v-neuro-model",
+        "v-neuro-manual-1",
+        "v-neuro-manual-2",
+        "v-neuro-manual-3"
+      ],
+      "versionKinds": [
+        "model",
+        "manual",
+        "manual",
+        "manual"
+      ],
+      "revisionIds": [
+        "lr-neuro-001",
+        "lr-neuro-002",
+        "lr-neuro-003"
+      ],
+      "revisionKinds": [
+        "review",
+        "node",
+        "node"
+      ],
+      "counts": {
+        "keyPoints": 4,
+        "comparisons": 2,
+        "examples": 2,
+        "quiz": 4,
+        "details": 4,
+        "uncertainties": 2,
+        "focusQuestions": 2,
+        "emphasis": 2,
+        "keywords": 8,
+        "mapNodes": 18,
+        "glossary": 4
+      },
+      "quizIds": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "masteredQuizIds": [
+        "q1"
+      ],
+      "unmasteredQuizIds": [
+        "q2",
+        "q3"
+      ],
+      "quizIdsWithoutState": [
+        "q4"
+      ],
+      "pendingMarkIds": [
+        "k1",
+        "k222"
+      ],
+      "importantMarkIds": [
+        "legacy-long-1",
+        "k223"
+      ],
+      "oldLongNodeIds": [
+        "legacy-long-1"
+      ],
+      "oldShortNodeIds": [
+        "k1",
+        "legacy-2",
+        "legacy-3",
+        "legacy-4"
+      ],
+      "relationTermsUsed": [
+        "包括",
+        "分为",
+        "导致",
+        "前提",
+        "例如",
+        "区别"
+      ],
+      "pinnedLabelNodeIds": [
+        "k11"
+      ],
+      "currentMapNodeIds": [
+        "root",
+        "k1",
+        "k11",
+        "k2",
+        "k21",
+        "k211",
+        "k22",
+        "k221",
+        "k222",
+        "k223",
+        "k3",
+        "k31",
+        "k32",
+        "k4",
+        "k41",
+        "k42",
+        "k5",
+        "k51"
+      ],
+      "revisionVersionIds": [
+        "v-neuro-manual-1",
+        "v-neuro-manual-2",
+        "v-neuro-manual-3"
+      ]
+    },
+    "cloud-syn-b2-synapse": {
+      "title": "化学突触传递",
+      "originalTitle": "化学突触传递（合成样课）",
+      "transcripts": 10,
+      "transcriptChars": 591,
+      "generatedAt": 1797489060000,
+      "updatedAt": 1797732900000,
+      "activeVersionId": "v-synapse-manual-3",
+      "activeVersionIndex": 3,
+      "versionIds": [
+        "v-synapse-model",
+        "v-synapse-manual-1",
+        "v-synapse-manual-2",
+        "v-synapse-manual-3"
+      ],
+      "versionKinds": [
+        "model",
+        "manual",
+        "manual",
+        "manual"
+      ],
+      "revisionIds": [
+        "lr-synapse-001",
+        "lr-synapse-002",
+        "lr-synapse-003"
+      ],
+      "revisionKinds": [
+        "review",
+        "review",
+        "node"
+      ],
+      "counts": {
+        "keyPoints": 4,
+        "comparisons": 2,
+        "examples": 2,
+        "quiz": 4,
+        "details": 4,
+        "uncertainties": 2,
+        "focusQuestions": 3,
+        "emphasis": 3,
+        "keywords": 9,
+        "mapNodes": 16,
+        "glossary": 4
+      },
+      "quizIds": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "masteredQuizIds": [
+        "q1"
+      ],
+      "unmasteredQuizIds": [
+        "q2",
+        "q4"
+      ],
+      "quizIdsWithoutState": [
+        "q3"
+      ],
+      "pendingMarkIds": [
+        "b23"
+      ],
+      "importantMarkIds": [
+        "b1",
+        "legacy-long-1"
+      ],
+      "oldLongNodeIds": [
+        "legacy-long-1"
+      ],
+      "oldShortNodeIds": [
+        "b1",
+        "legacy-2",
+        "legacy-3",
+        "legacy-4"
+      ],
+      "relationTermsUsed": [
+        "包括",
+        "阶段",
+        "分为",
+        "导致",
+        "属于",
+        "例如"
+      ],
+      "pinnedLabelNodeIds": [],
+      "currentMapNodeIds": [
+        "root",
+        "b1",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b2",
+        "b21",
+        "b211",
+        "b22",
+        "b221",
+        "b23",
+        "b3",
+        "b31",
+        "b32"
+      ],
+      "revisionVersionIds": [
+        "v-synapse-manual-1",
+        "v-synapse-manual-2",
+        "v-synapse-manual-3"
+      ]
+    }
+  },
+  "reminders": {
+    "ids": [
+      "rem-syn-a-kp1",
+      "rem-syn-a-q3",
+      "rem-syn-b-q3",
+      "rem-syn-b-kp1",
+      "rem-syn-b-q1"
+    ],
+    "dueIds": [
+      "rem-syn-a-kp1",
+      "rem-syn-b-q3",
+      "rem-syn-b-kp1"
+    ],
+    "futureIds": [
+      "rem-syn-a-q3",
+      "rem-syn-b-q1"
+    ],
+    "needsRecheckIds": [
+      "rem-syn-b-q3"
+    ],
+    "masteredIds": [
+      "rem-syn-a-q3",
+      "rem-syn-b-q1"
+    ]
+  },
+  "links": {
+    "ids": [
+      "lnk-syn-001",
+      "lnk-syn-002"
+    ],
+    "activeIds": [
+      "lnk-syn-001"
+    ],
+    "staleIds": [
+      "lnk-syn-002"
+    ]
+  },
+  "searchQueries": [
+    {
+      "q": "胆碱酯酶",
+      "sessions": [
+        "cloud-syn-b2-synapse"
+      ],
+      "minMatches": 1
+    },
+    {
+      "q": "反射弧",
+      "sessions": [
+        "cloud-syn-a1-neuro"
+      ],
+      "minMatches": 1
+    },
+    {
+      "q": "全或无",
+      "sessions": [
+        "cloud-syn-a1-neuro",
+        "cloud-syn-b2-synapse"
+      ],
+      "minMatches": 1
+    },
+    {
+      "q": "突触小泡",
+      "sessions": [
+        "cloud-syn-b2-synapse"
+      ],
+      "minMatches": 1
+    },
+    {
+      "q": "静电不存在的词",
+      "sessions": [],
+      "minMatches": 0
+    }
+  ]
+}

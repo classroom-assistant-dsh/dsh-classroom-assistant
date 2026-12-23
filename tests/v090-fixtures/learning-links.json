@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "lnk-syn-001",
+      "from": {
+        "sessionId": "cloud-syn-a1-neuro",
+        "reviewVersionId": "v-neuro-manual-3",
+        "nodeId": "k31"
+      },
+      "to": {
+        "sessionId": "cloud-syn-b2-synapse",
+        "reviewVersionId": "v-synapse-manual-3",
+        "nodeId": "b13"
+      },
+      "note": "对照学习：反射弧中兴奋经突触单向传递；化学突触传递课从这里继续讲受体结合后的电位改变。",
+      "createdAt": 1797822000000
+    },
+    {
+      "id": "lnk-syn-002",
+      "from": {
+        "sessionId": "cloud-syn-a1-neuro",
+        "reviewVersionId": "v-neuro-model",
+        "nodeId": "k31"
+      },
+      "to": {
+        "sessionId": "cloud-syn-b2-synapse",
+        "reviewVersionId": "v-synapse-manual-3",
+        "nodeId": "b13"
+      },
+      "note": "旧版本快照关联（合成演示：来源版本已不是当前版）。",
+      "createdAt": 1797494400000
+    }
+  ]
+}

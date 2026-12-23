@@ -1,0 +1,10 @@
+- insert:
+    - id: classroom-assistant
+      name: 'dsh-classroom-assistant'
+      config:
+        provider: deepseek-account
+        model: deepseek-flash
+        summaryIntervalMs: 120000
+        enableMeetilyBridge: false
+        speechProvider: deepseek-asr
+        speechLanguage: auto

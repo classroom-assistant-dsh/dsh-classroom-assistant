@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>课堂实时思维导图</title>
+  <style>
+    :root { color-scheme: light; --ink:#142033; --muted:#64748b; --teal:#0f766e; --line:#d9e2ec; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; width:100%; height:100%; overflow:hidden; }
+    body { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color:var(--ink); background:#f2f7f7; }
+    button { font:inherit; }
+    .app { width:100%; height:100%; display:flex; flex-direction:column; background:
+      radial-gradient(circle at 16% 5%, rgba(15,118,110,.11), transparent 30%),
+      radial-gradient(circle at 88% 10%, rgba(37,99,235,.08), transparent 29%), #f5f8fa; }
+    .topbar { flex:none; min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:18px;
+      padding:14px 22px; background:linear-gradient(120deg,#0b3e3a 0%,#0f766e 55%,#0e7490 100%); color:#fff;
+      box-shadow:0 5px 20px rgba(15,66,64,.2); z-index:2; }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+    .logo { width:46px; height:46px; flex:none; display:grid; place-items:center; border-radius:14px; font-size:26px;
+      background:rgba(255,255,255,.15); box-shadow:inset 0 0 0 1px rgba(255,255,255,.19); }
+    h1 { margin:0; font-size:21px; font-weight:780; letter-spacing:.5px; }
+    .sub { margin-top:3px; font-size:12px; color:rgba(236,254,255,.77); white-space:nowrap; }
+    .tools { display:flex; align-items:center; gap:8px; flex:none; }
+    .status { display:flex; align-items:center; gap:7px; margin-right:8px; padding:7px 11px; border-radius:999px;
+      background:rgba(3,32,30,.25); font-size:12.5px; color:#e8fffb; white-space:nowrap; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#7dd3fc; flex:none; }
+    .dot.recording { background:#fb7185; box-shadow:0 0 0 4px rgba(251,113,133,.18); animation:pulse 1.5s infinite; }
+    .dot.thinking { background:#fbbf24; animation:pulse 1s infinite; }
+    .dot.error { background:#f87171; }
+    .dot.done { background:#5eead4; }
+    .btn { border:1px solid rgba(255,255,255,.27); border-radius:10px; padding:8px 13px; background:rgba(255,255,255,.11);
+      color:#fff; cursor:pointer; font-size:13px; transition:background .15s, transform .15s; }
+    .btn:hover:not(:disabled) { background:rgba(255,255,255,.21); }
+    .btn:active:not(:disabled) { transform:translateY(1px); }
+    .btn:disabled { opacity:.45; cursor:not-allowed; }
+    .btn.primary { background:#ecfdf5; color:#115e59; border-color:#fff; font-weight:750; }
+    .btn.primary:hover:not(:disabled) { background:#fff; }
+    .zoom { display:flex; border:1px solid rgba(255,255,255,.24); border-radius:10px; overflow:hidden; }
+    .zoom .btn { border:0; border-radius:0; border-right:1px solid rgba(255,255,255,.19); padding:8px 10px; }
+    .zoom .btn:last-child { border-right:0; }
+    .notice { flex:none; padding:9px 22px; background:#fff7df; color:#8a4b09; border-bottom:1px solid #f3dca8; font-size:13px; }
+    .notice[hidden] { display:none; }
+    #viewport { position:relative; flex:1; min-height:0; overflow:hidden; touch-action:none; cursor:grab;
+      background-image:radial-gradient(rgba(15,118,110,.10) 1px, transparent 1px); background-size:24px 24px; }
+    #viewport.is-dragging { cursor:grabbing; }
+    #viewport.is-dragging .node { user-select:none; }
+    #wrap { position:absolute; left:0; top:0; transform-origin:0 0; }
+    #stage { position:absolute; left:0; top:0; transform-origin:0 0; }
+    #edges, #nodes { position:absolute; inset:0; overflow:visible; }
+    #edges { pointer-events:none; }
+    .edge { fill:none; stroke-width:2.2; stroke-linecap:round; opacity:.6; stroke-dasharray:1; stroke-dashoffset:1;
+      animation:draw .55s ease-out forwards; }
+    .node { position:absolute; z-index:1; transform:translate(-50%,-50%); white-space:normal; word-break:break-word;
+      text-align:center; line-height:1.45; border-radius:14px; letter-spacing:.1px; user-select:text; }
+    .node.depth0 { padding:13px 17px; background:linear-gradient(140deg,#0f766e 0%,#0b5f58 65%,#115e59 100%); color:#fff;
+      font-size:20px; font-weight:780; border:2px solid rgba(255,255,255,.2);
+      box-shadow:0 12px 26px rgba(15,118,110,.26), 0 2px 5px rgba(15,23,42,.15); }
+    .node.depth1 { padding:11px 13px; color:var(--dark); background:var(--soft); border:2px solid var(--main);
+      font-size:15px; font-weight:750; box-shadow:0 5px 12px rgba(15,23,42,.07); }
+    .node.depth2 { padding:10px 12px; color:#1e293b; background:#fff; border:1.5px solid var(--border);
+      font-size:13.5px; font-weight:560; box-shadow:0 3px 8px rgba(15,23,42,.045); }
+    .node.depth3 { padding:8px 11px; color:#475569; background:#f8fafc; border:1.5px dashed var(--border);
+      font-size:12.5px; font-weight:500; border-radius:11px; }
+    .node.is-new { animation:popIn .55s cubic-bezier(.2,.85,.25,1.15) both; }
+    .node.is-updated { animation:softFlash .9s ease both; }
+    .node:hover, .node:focus-within { z-index:6; }
+    .node.is-important { box-shadow:0 0 0 3px rgba(245,158,11,.48), 0 6px 17px rgba(146,64,14,.17); }
+    .node.is-unfamiliar { outline:2px dashed #8b5cf6; outline-offset:2px; }
+    .node-label { display:block; }
+    .node-badges { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; margin-top:5px; }
+    .node-badge { font-size:10px; font-weight:700; line-height:1.35; padding:1px 6px; border-radius:999px; white-space:nowrap; }
+    .node-badge.important { color:#92400e; background:#fef3c7; border:1px solid #fcd34d; }
+    .node-badge.unfamiliar { color:#5b21b6; background:#ede9fe; border:1px solid #c4b5fd; }
+    .node-actions { position:absolute; left:50%; top:100%; transform:translate(-50%,-2px); z-index:8; display:flex; gap:3px; padding:4px;
+      border-radius:999px; background:#fff; border:1px solid #dbe4ea; box-shadow:0 6px 20px rgba(15,23,42,.18);
+      opacity:0; pointer-events:none; white-space:nowrap; transition:opacity .12s ease; }
+    .node:hover > .node-actions, .node:focus-within > .node-actions { opacity:1; pointer-events:auto; }
+    .mark-btn { border:1px solid #dbe4ea; border-radius:999px; padding:3px 8px; background:#fff; color:#475569;
+      cursor:pointer; font-size:11px; font-weight:650; line-height:1.45; }
+    .mark-btn:hover:not(:disabled) { background:#f1f5f9; }
+    .mark-btn:disabled { opacity:.5; cursor:wait; }
+    .mark-btn.important[aria-pressed="true"] { color:#92400e; background:#fef3c7; border-color:#fbbf24; }
+    .mark-btn.unfamiliar[aria-pressed="true"] { color:#5b21b6; background:#ede9fe; border-color:#a78bfa; }
+    .empty { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:30px; color:var(--muted); pointer-events:none; }
+    .empty[hidden] { display:none; }
+    .empty-art { position:relative; width:160px; height:120px; margin-bottom:21px; opacity:.88; }
+    .orb { position:absolute; width:62px; height:42px; border-radius:12px; display:grid; place-items:center;
+      background:#fff; border:2px solid #99d5ce; color:#0f766e; font-weight:750; box-shadow:0 6px 15px rgba(15,118,110,.12); }
+    .orb.center { left:49px; top:39px; width:70px; height:46px; color:#fff; background:linear-gradient(135deg,#0f766e,#0e7490);
+      border-color:transparent; font-size:18px; box-shadow:0 10px 21px rgba(15,118,110,.26); }
+    .orb.one { left:0; top:0; border-color:#a5c4ff; color:#2563eb; }
+    .orb.two { right:0; top:7px; border-color:#f5b899; color:#c2410c; }
+    .orb.three { left:12px; bottom:0; border-color:#cab7ff; color:#7c3aed; }
+    .orb.four { right:6px; bottom:0; border-color:#f5b4cf; color:#be185d; }
+    .dash { position:absolute; height:2px; background:repeating-linear-gradient(90deg,#9dc8c3 0 4px,transparent 4px 8px); transform-origin:0 50%; }
+    .empty h2 { margin:0 0 8px; color:#27364c; font-size:20px; font-weight:740; }
+    .empty p { margin:0; max-width:540px; font-size:13.5px; line-height:1.8; }
+    .pulse-line { width:134px; height:3px; margin-top:19px; border-radius:99px; background:#dbe8e6; overflow:hidden; }
+    .pulse-line::after { content:""; display:block; width:42%; height:100%; border-radius:99px; background:#0f9b8c; animation:slide 1.4s ease-in-out infinite alternate; }
+    footer { flex:none; display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:38px; padding:7px 20px;
+      border-top:1px solid var(--line); background:rgba(255,255,255,.9); color:#64748b; font-size:11.5px; }
+    #footerMeta { white-space:nowrap; color:#52706c; }
+    @keyframes draw { to { stroke-dashoffset:0; } }
+    @keyframes popIn { from { opacity:0; scale:.78; } to { opacity:1; scale:1; } }
+    @keyframes softFlash { 0% { filter:brightness(1.12); } 100% { filter:brightness(1); } }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.38; } }
+    @keyframes slide { from { transform:translateX(-15%); } to { transform:translateX(148%); } }
+    @media (prefers-reduced-motion: reduce) { .edge,.node.is-new,.node.is-updated,.dot,.pulse-line::after { animation:none; } .edge { stroke-dashoffset:0; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">✦</div>
+        <div>
+          <h1>课堂思维导图</h1>
+          <div class="sub">拖拽平移 · 滚轮缩放 · 悬停知识点可做学习标记</div>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="status" aria-live="polite"><i id="dot" class="dot"></i><span id="statusText">正在连接课堂…</span></div>
+        <button id="redraw" class="btn primary" type="button" disabled>继续生成</button>
+        <div class="zoom" aria-label="缩放">
+          <button id="zoomOut" class="btn" type="button" title="缩小">−</button>
+          <button id="zoomIn" class="btn" type="button" title="放大">＋</button>
+          <button id="fit" class="btn" type="button" title="适配整个窗口">适配</button>
+        </div>
+      </div>
+    </header>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <main id="viewport">
+      <div id="wrap">
+        <div id="stage">
+          <svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="nodes"></div>
+        </div>
+      </div>
+      <div id="empty" class="empty">
+        <div class="empty-art" aria-hidden="true">
+          <div class="dash" style="left:50px;top:21px;width:57px;transform:rotate(-29deg)"></div>
+          <div class="dash" style="left:106px;top:57px;width:54px;transform:rotate(16deg)"></div>
+          <div class="dash" style="left:48px;top:91px;width:63px;transform:rotate(-160deg)"></div>
+          <div class="dash" style="left:111px;top:103px;width:50px;transform:rotate(153deg)"></div>
+          <div class="orb one">?</div><div class="orb two">+</div><div class="orb three">!</div><div class="orb four">→</div>
+          <div class="orb center">✦</div>
+        </div>
+        <h2 id="emptyTitle">等待开始听课</h2>
+        <p id="emptyText">在「课堂助教」点“开始听课”。第一段转写到达后，导图会自动出现，并随着新的讲解持续生长。</p>
+        <div id="waitLine" class="pulse-line" hidden></div>
+      </div>
+    </main>
+    <footer>
+      <span>由当前课堂转写提炼 · 语音识别可能有误 · 请以老师原话和教材为准</span>
+      <span id="footerMeta">导图由本机模型增量生成 · 仅把新增转写交给本机模型</span>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const NS = 'http://www.w3.org/2000/svg'
+      const $ = id => document.getElementById(id)
+      const viewport = $('viewport'), wrap = $('wrap'), stage = $('stage'), edges = $('edges'), layer = $('nodes')
+      const empty = $('empty'), notice = $('notice'), redraw = $('redraw'), statusText = $('statusText'), dot = $('dot')
+      const PALETTE = [
+        { main:'#0f9b8c', dark:'#0f5e57', soft:'#e6f6f2', border:'#9cd9ce' },
+        { main:'#3b82f6', dark:'#1d4ed8', soft:'#eaf2ff', border:'#a9c8ff' },
+        { main:'#f97316', dark:'#9a3412', soft:'#fff0e5', border:'#f6b991' },
+        { main:'#8b5cf6', dark:'#6d28d9', soft:'#f2ebff', border:'#c9b4fa' },
+        { main:'#ec4899', dark:'#9d174d', soft:'#ffebf5', border:'#f5afd1' },
+        { main:'#0ea5e9', dark:'#075985', soft:'#e9f7ff', border:'#a7d7f4' },
+      ]
+      const WIDTHS = [226, 190, 176, 162]
+      const ROW_H = 86, GAP = 66, PAD_X = 56, PAD_Y = 44
+      let latest = null, lastRev = null, manualZoom = null, effectiveZoom = 1, marking = false
+      let cameraX = 14, cameraY = 14, dragging = null
+      let layoutBox = null, knownIds = new Set(), knownLabels = new Map(), polling = false
+      const viewToken = new URLSearchParams(window.location.search).get('viewToken') || ''
+      const viewQuery = viewToken ? '?viewToken=' + encodeURIComponent(viewToken) : ''
+
+      function fmtTime(ts) {
+        if (!ts) return ''
+        const d = new Date(ts)
+        return isNaN(d) ? '' : d.toLocaleTimeString('zh-CN', { hour12:false })
+      }
+      function fmtDuration(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0))
+        return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')
+      }
+      function showNotice(text) { notice.textContent = text || ''; notice.hidden = !text }
+      function setStatus(text, kind) {
+        statusText.textContent = text
+        dot.className = 'dot' + (kind ? ' ' + kind : '')
+      }
+
+      function computeDepths(nodes) {
+        const byId = new Map(nodes.map(n => [n.id, n]))
+        const children = new Map()
+        for (const n of nodes) {
+          if (n.id === 'root' || !n.parent) continue
+          if (!byId.has(n.parent)) continue
+          if (!children.has(n.parent)) children.set(n.parent, [])
+          children.get(n.parent).push(n)
+        }
+        const depth = new Map([['root', 0]])
+        const colorIndex = new Map([['root', -1]])
+        const rootChildren = children.get('root') || []
+        rootChildren.forEach((n, i) => colorIndex.set(n.id, i % PALETTE.length))
+        const queue = ['root']
+        while (queue.length) {
+          const id = queue.shift()
+          for (const child of (children.get(id) || [])) {
+            if (depth.has(child.id)) continue
+            depth.set(child.id, Math.min(3, (depth.get(id) || 0) + 1))
+            if (id !== 'root') colorIndex.set(child.id, colorIndex.get(id))
+            queue.push(child.id)
+          }
+        }
+        return { byId, children, depth, colorIndex }
+      }
+
+      function applyZoom() {
+        if (!layoutBox) return
+        const vw = viewport.clientWidth, vh = viewport.clientHeight
+        if (manualZoom == null) {
+          effectiveZoom = Math.max(0.32, Math.min(1.04, (vw - 28) / layoutBox.width, (vh - 28) / layoutBox.height))
+        } else effectiveZoom = manualZoom
+        const w = layoutBox.width * effectiveZoom, h = layoutBox.height * effectiveZoom
+        stage.style.width = layoutBox.width + 'px'
+        stage.style.height = layoutBox.height + 'px'
+        stage.style.transform = 'scale(' + effectiveZoom + ')'
+        wrap.style.width = w + 'px'
+        wrap.style.height = h + 'px'
+        if (manualZoom == null) {
+          cameraX = Math.max(12, (vw - w) / 2)
+          cameraY = Math.max(12, (vh - h) / 2)
+        }
+        wrap.style.transform = 'translate(' + cameraX + 'px,' + cameraY + 'px)'
+      }
+
+      function zoomAt(nextZoom, viewX, viewY) {
+        if (!layoutBox) return
+        const next = Math.max(0.3, Math.min(2.6, nextZoom))
+        const worldX = (viewX - cameraX) / effectiveZoom
+        const worldY = (viewY - cameraY) / effectiveZoom
+        manualZoom = next
+        effectiveZoom = next
+        cameraX = viewX - worldX * next
+        cameraY = viewY - worldY * next
+        applyZoom()
+      }
+
+      function clearCanvas() {
+        layer.replaceChildren()
+        edges.replaceChildren()
+        edges.setAttribute('width', 0)
+        edges.setAttribute('height', 0)
+      }
+
+      function updateEmpty(st) {
+        const map = st.mindmap || {}
+        const cloud = st.cloud || {}
+        const hasNodes = map.nodes && map.nodes.length > 1
+        empty.hidden = hasNodes
+        $('waitLine').hidden = !cloud.recording
+        if (hasNodes) return
+        if (map.status === 'thinking') {
+          $('emptyTitle').textContent = '本机模型正在建立第一版导图…'
+          $('emptyText').textContent = '正在把老师讲到的主题整理成关键词和分支。第一版出现后，后续只把新增内容接到已有导图上，不再整张重画。'
+        } else if (cloud.recording && st.meetily?.transcriptCount > 0) {
+          $('emptyTitle').textContent = '正在听，已有转写待整理…'
+          $('emptyText').textContent = '云端语音识别会持续把新转写写进来；本机模型按间隔只整理新增部分，第一次会先生成完整导图。'
+        } else if (cloud.recording) {
+          $('emptyTitle').textContent = '正在听，等第一段转写…'
+          $('emptyText').textContent = '保持 DSH 窗口打开并联网。约 10 秒后出现第一段转写，随后这里会自动画出导图。'
+        } else if (st.meetily?.transcriptCount > 0) {
+          $('emptyTitle').textContent = '这堂课还没有思维导图'
+          $('emptyText').textContent = '当前已有课堂转写。点右上角“生成导图”，本机模型会生成第一版；之后的更新只处理新增转写，不重画整张图。'
+        } else {
+          $('emptyTitle').textContent = '等待开始听课'
+          $('emptyText').textContent = '在「课堂助教」点“开始听课”。第一段转写到达后，导图会自动出现，并随着新的讲解持续生长。'
+        }
+      }
+
+      function render(st) {
+        const map = st.mindmap || {}
+        const cloud = st.cloud || {}
+        updateEmpty(st)
+        const pending = Number(map.pendingSegments) || 0
+        const hasNodes = Array.isArray(map.nodes) && map.nodes.length > 1
+        const hasTranscript = Number(st.meetily?.transcriptCount) > 0
+        const canUpdate = hasTranscript && map.status !== 'thinking' && (pending > 0 || !hasNodes)
+        redraw.disabled = !canUpdate
+        redraw.textContent = map.status === 'thinking' ? '本机整理中…'
+          : canUpdate ? (hasNodes ? (map.status === 'error' ? '重试更新' : '继续生成') : '生成导图')
+            : hasNodes && map.status !== 'error' ? '已是最新' : '继续生成'
+        const asrLabel = /deepseek/i.test(String(cloud.asrProvider || '')) ? 'DeepSeek 云端' : (cloud.asrProvider || '云端')
+        const mapModel = String(map.model || ('本机 ' + (map.autoModel || 'Ollama'))).replace(/^ollama\//, '')
+        const legacyCloudMap = /^deepseek-account\//i.test(mapModel)
+        $('footerMeta').textContent = 'ASR ' + asrLabel + ' · 导图 ' + mapModel + (legacyCloudMap ? ' · 旧版云端生成，新增量改用本机' : ' · 本机增量生成') + ' · 原始音频不落盘'
+
+        if (cloud.recording) {
+          if (map.status === 'thinking') setStatus('正在听课 · 本机模型增量更新中…', 'thinking')
+          else setStatus('正在跟随课堂 · 已识别 ' + fmtDuration(cloud.audioSeconds) + (pending > 0 ? ' · ' + pending + ' 段待增量整理' : ''), 'recording')
+        } else if (map.status === 'thinking') {
+          setStatus(pending > 0 ? '录音已结束 · 本机模型正在增量收尾…' : '本机模型正在增量整理…', 'thinking')
+        } else if (map.status === 'error') {
+          setStatus('导图更新失败 · 保留上一版', 'error')
+        } else if (pending > 0) {
+          setStatus('有 ' + pending + ' 段新内容 · 等待本机模型接着生成', '')
+        } else if (map.nodes?.length > 1) {
+          setStatus('已同步 ' + (fmtTime(map.updatedAt) || '刚刚') + ' · ' + (map.nodes.length - 1) + ' 个知识点 · 增量保持', 'done')
+        } else if (st.meetily?.transcriptCount > 0) {
+          setStatus('已收到转写 · 等待生成导图', '')
+        } else {
+          setStatus('等待开始听课', '')
+        }
+
+        if (map.status === 'error' && map.error) showNotice('导图更新失败：' + map.error + '  ' + (hasNodes ? '画面保留上一版，可点“重试更新”。' : ''))
+        else if (st.cloud?.lastError) showNotice('上一段语音识别失败：' + st.cloud.lastError + '，不影响继续听课。')
+        else showNotice('')
+
+        const inputNodes = Array.isArray(map.nodes) ? map.nodes : []
+        if (!inputNodes.some(n => n && n.id === 'root')) {
+          clearCanvas(); layoutBox = null; knownIds = new Set(); knownLabels = new Map(); return
+        }
+        const nodes = inputNodes.filter(n => n && n.id && n.label)
+        const marks = map.marks || {}
+        const info = computeDepths(nodes)
+        const root = info.byId.get('root')
+        const rootChildren = info.children.get('root') || []
+        if (!rootChildren.length) { clearCanvas(); layoutBox = null; return }
+
+        const maxDepth = Math.max(1, ...Array.from(info.depth.values()))
+        const leafMemo = new Map()
+        function leaves(node) {
+          if (leafMemo.has(node.id)) return leafMemo.get(node.id)
+          const ch = info.children.get(node.id) || []
+          const n = ch.length ? ch.reduce((sum, c) => sum + leaves(c), 0) : 1
+          leafMemo.set(node.id, n)
+          return n
+        }
+        const right = [], left = []
+        rootChildren.forEach((n, i) => (i % 2 === 0 ? right : left).push(n))
+        const rightRows = right.reduce((s, n) => s + leaves(n), 0)
+        const leftRows = left.reduce((s, n) => s + leaves(n), 0)
+        const rows = Math.max(1, rightRows, leftRows)
+
+        let extent = 0
+        for (let d = 1; d <= maxDepth; d++) extent += GAP + (WIDTHS[d] || 164)
+        const rootW = WIDTHS[0]
+        const width = 2 * PAD_X + rootW + 2 * extent
+        const height = 2 * PAD_Y + rows * ROW_H
+        const cx = PAD_X + extent + rootW / 2
+        const top = PAD_Y
+        const rootY = top + rows * ROW_H / 2
+        layoutBox = { width, height }
+        clearCanvas()
+        edges.setAttribute('width', width); edges.setAttribute('height', height)
+        edges.setAttribute('viewBox', '0 0 ' + width + ' ' + height)
+        stage.style.width = width + 'px'; stage.style.height = height + 'px'
+
+        const placed = new Map()
+        const newIds = new Set(), changedIds = new Set()
+        function addElement(node, x, y, depth) {
+          const w = WIDTHS[Math.min(depth, 3)]
+          const el = document.createElement('div')
+          el.className = 'node depth' + depth
+          el.style.width = w + 'px'
+          el.style.left = x + 'px'
+          el.style.top = y + 'px'
+          el.dataset.nodeId = node.id
+          const labelEl = document.createElement('span')
+          labelEl.className = 'node-label'
+          labelEl.textContent = node.label
+          el.appendChild(labelEl)
+          if (depth > 0) {
+            const color = info.colorIndex.get(node.id)
+            const pal = PALETTE[color >= 0 && color < PALETTE.length ? color : 0]
+            el.style.setProperty('--main', pal.main); el.style.setProperty('--dark', pal.dark)
+            el.style.setProperty('--soft', pal.soft); el.style.setProperty('--border', pal.border)
+            const mark = marks[node.id] || {}
+            el.classList.toggle('is-important', Boolean(mark.important))
+            el.classList.toggle('is-unfamiliar', Boolean(mark.unfamiliar))
+            if (mark.important || mark.unfamiliar) {
+              const badges = document.createElement('span')
+              badges.className = 'node-badges'
+              if (mark.important) {
+                const badge = document.createElement('span'); badge.className = 'node-badge important'; badge.textContent = '★ 重点'; badges.appendChild(badge)
+              }
+              if (mark.unfamiliar) {
+                const badge = document.createElement('span'); badge.className = 'node-badge unfamiliar'; badge.textContent = '? 待复习'; badges.appendChild(badge)
+              }
+              el.appendChild(badges)
+            }
+            const actions = document.createElement('span')
+            actions.className = 'node-actions'
+            const addAction = (key, text, name) => {
+              const button = document.createElement('button')
+              button.type = 'button'; button.className = 'mark-btn ' + key
+              button.dataset.mark = key; button.dataset.node = node.id
+              button.setAttribute('aria-pressed', mark[key] ? 'true' : 'false')
+              button.setAttribute('aria-label', name + '：' + node.label)
+              button.title = mark[key] ? '再点一次取消' + name.slice(2) : name
+              button.textContent = text; actions.appendChild(button)
+            }
+            addAction('important', '★ 重点', '切换重点')
+            addAction('unfamiliar', '? 待复习', '切换待复习')
+            el.appendChild(actions)
+          }
+          if (!knownIds.has(node.id)) { newIds.add(node.id); el.classList.add('is-new') }
+          else if (knownLabels.get(node.id) !== node.label) { changedIds.add(node.id); el.classList.add('is-updated') }
+          layer.appendChild(el)
+          placed.set(node.id, { node, x, y, w, depth, el })
+        }
+        addElement(root, cx, rootY, 0)
+
+        function placeSubtree(node, side, depth, startRow, baseRow) {
+          const span = leaves(node)
+          const rowCenter = baseRow + startRow + span / 2
+          let x
+          if (side > 0) {
+            let edgeX = cx + rootW / 2
+            for (let d = 1; d <= depth; d++) { edgeX += GAP; x = edgeX + (WIDTHS[d] || 164) / 2; edgeX += WIDTHS[d] || 164 }
+          } else {
+            let edgeX = cx - rootW / 2
+            for (let d = 1; d <= depth; d++) { edgeX -= GAP; x = edgeX - (WIDTHS[d] || 164) / 2; edgeX -= WIDTHS[d] || 164 }
+          }
+          const y = top + rowCenter * ROW_H
+          addElement(node, x, y, depth)
+          let childStart = startRow
+          for (const child of (info.children.get(node.id) || [])) {
+            const childSpan = leaves(child)
+            placeSubtree(child, side, depth + 1, childStart, baseRow)
+            childStart += childSpan
+          }
+        }
+        right.forEach((node, i) => {
+          const baseRow = (rows - rightRows) / 2
+          let startRow = 0
+          for (let k = 0; k < i; k++) startRow += leaves(right[k])
+          placeSubtree(node, 1, 1, startRow, baseRow)
+        })
+        left.forEach((node, i) => {
+          const baseRow = (rows - leftRows) / 2
+          let startRow = 0
+          for (let k = 0; k < i; k++) startRow += leaves(left[k])
+          placeSubtree(node, -1, 1, startRow, baseRow)
+        })
+
+        for (const item of placed.values()) {
+          if (item.depth === 0) continue
+          const p = placed.get(item.node.parent)
+          if (!p) continue
+          const side = item.x > p.x ? 1 : -1
+          const x1 = p.x + side * p.w / 2, x2 = item.x - side * item.w / 2
+          const bend = Math.max(24, Math.abs(x2 - x1) * 0.48)
+          const path = document.createElementNS(NS, 'path')
+          path.setAttribute('d', 'M ' + x1 + ' ' + p.y + ' C ' + (x1 + side * bend) + ' ' + p.y + ', ' + (x2 - side * bend) + ' ' + item.y + ', ' + x2 + ' ' + item.y)
+          path.setAttribute('class', 'edge')
+          const color = info.colorIndex.get(item.node.id)
+          const pal = PALETTE[color >= 0 && color < PALETTE.length ? color : 0]
+          path.setAttribute('stroke', pal.main)
+          path.setAttribute('pathLength', '1')
+          edges.appendChild(path)
+        }
+        knownIds = new Set(nodes.map(n => n.id))
+        knownLabels = new Map(nodes.map(n => [n.id, n.label]))
+        applyZoom()
+      }
+
+      async function poll() {
+        if (polling) return
+        polling = true
+        try {
+          const res = await fetch('/api/classroom/mindmap-state' + viewQuery + (viewQuery ? '&' : '?') + 'mindmapWindow=' + Date.now(), { credentials:'same-origin', cache:'no-store' })
+          if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? '导图访问凭证已失效，请回到 DSH 主窗口重新点“思维导图”' : 'HTTP ' + res.status)
+          const st = await res.json()
+          latest = st
+          if (st.rev !== lastRev) { lastRev = st.rev; render(st) }
+        } catch (err) {
+          setStatus('连接中断 · 正在重试…', 'error')
+          showNotice('读不到课堂状态：' + (err?.message || err) + '。请确认 DSH 仍在运行并已登录。')
+        } finally { polling = false }
+      }
+
+      redraw.addEventListener('click', async () => {
+        redraw.disabled = true
+        redraw.textContent = '本机整理中…'
+        try {
+          const res = await fetch('/api/classroom/mindmap' + viewQuery, { method:'POST', credentials:'same-origin', headers:{ 'Content-Type':'application/json' }, body:'{}' })
+          const data = await res.json()
+          if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status))
+          if (data.state) { latest = data.state; lastRev = data.state.rev; render(data.state) }
+        } catch (err) {
+          showNotice('导图增量更新请求失败：' + (err?.message || err))
+          lastRev = null
+          poll()
+        }
+      })
+      layer.addEventListener('click', async event => {
+        const button = event.target.closest('.mark-btn')
+        if (!button || marking) return
+        const id = button.dataset.node, mark = button.dataset.mark
+        if (!id || !mark) return
+        marking = true
+        button.disabled = true
+        try {
+          const res = await fetch('/api/classroom/mindmap/mark' + viewQuery, {
+            method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, mark, active: button.getAttribute('aria-pressed') !== 'true' }),
+          })
+          const data = await res.json()
+          if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status))
+          if (data.state) { latest = data.state; lastRev = data.state.rev; render(data.state) }
+        } catch (err) {
+          showNotice('学习标记没有保存：' + (err?.message || err))
+          lastRev = null
+          poll()
+        } finally { marking = false }
+      })
+      $('zoomIn').addEventListener('click', () => zoomAt(effectiveZoom * 1.16, viewport.clientWidth / 2, viewport.clientHeight / 2))
+      $('zoomOut').addEventListener('click', () => zoomAt(effectiveZoom / 1.16, viewport.clientWidth / 2, viewport.clientHeight / 2))
+      $('fit').addEventListener('click', () => { manualZoom = null; applyZoom() })
+      viewport.addEventListener('wheel', event => {
+        if (!layoutBox) return
+        event.preventDefault()
+        const rect = viewport.getBoundingClientRect()
+        zoomAt(effectiveZoom * Math.exp(-event.deltaY * 0.0015), event.clientX - rect.left, event.clientY - rect.top)
+      }, { passive:false })
+      viewport.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || event.target.closest('button, a, input, textarea, select')) return
+        dragging = { pointerId:event.pointerId, x:event.clientX, y:event.clientY }
+        viewport.classList.add('is-dragging')
+        viewport.setPointerCapture?.(event.pointerId)
+        event.preventDefault()
+      })
+      viewport.addEventListener('pointermove', event => {
+        if (!dragging || dragging.pointerId !== event.pointerId) return
+        cameraX += event.clientX - dragging.x
+        cameraY += event.clientY - dragging.y
+        dragging.x = event.clientX
+        dragging.y = event.clientY
+        applyZoom()
+      })
+      const endDrag = event => {
+        if (!dragging || dragging.pointerId !== event.pointerId) return
+        dragging = null
+        viewport.classList.remove('is-dragging')
+        try { viewport.releasePointerCapture?.(event.pointerId) } catch {}
+      }
+      viewport.addEventListener('pointerup', endDrag)
+      viewport.addEventListener('pointercancel', endDrag)
+      window.addEventListener('resize', () => applyZoom())
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) poll() })
+      poll()
+      setInterval(poll, 1000)
+    })()
+  </script>
+</body>
+</html>

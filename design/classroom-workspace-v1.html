@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600, initial-scale=1">
+<title>课堂工作台 · UI 设计示意</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 1600px; height: 1000px; margin: 0; overflow: hidden; }
+  body {
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+    color: #183b38;
+    background: #f2f0e9;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; }
+  .app { display: flex; width: 1600px; height: 1000px; overflow: hidden; background: #f5f3ec; }
+
+  /* ── 课堂库 ─────────────────────────────── */
+  .sidebar {
+    width: 282px; height: 1000px; flex: 0 0 282px; padding: 24px 18px 20px;
+    display: flex; flex-direction: column;
+    color: #eaf5f1;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(75, 191, 164, .20), transparent 36%),
+      linear-gradient(175deg, #103638 0%, #0b282b 48%, #0a2023 100%);
+  }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 0 5px; height: 42px; }
+  .brandMark {
+    width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center;
+    color: #083c36; font-size: 23px; font-weight: 800;
+    background: linear-gradient(145deg, #8ef4d7, #39c7ad);
+    box-shadow: 0 6px 18px rgba(48, 216, 184, .18);
+  }
+  .brandText { line-height: 1.15; }
+  .brandName { font-size: 21px; font-weight: 760; letter-spacing: .6px; }
+  .brandSub { margin-top: 4px; color: #86b4ab; font-size: 10.5px; letter-spacing: 1.35px; }
+  .cloudBadge {
+    margin-left: auto; padding: 4px 8px; border-radius: 999px;
+    color: #91e8d6; background: rgba(87, 221, 192, .10);
+    border: 1px solid rgba(117, 230, 205, .18); font-size: 11px; white-space: nowrap;
+  }
+  .startBtn {
+    margin-top: 18px; height: 54px; width: 100%; border: 0; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: linear-gradient(100deg, #73e6cc 0%, #a5f2dc 100%);
+    color: #0a4038; font-size: 16.5px; font-weight: 760; letter-spacing: .3px;
+    box-shadow: 0 8px 22px rgba(34, 190, 160, .18), inset 0 1px rgba(255,255,255,.5);
+  }
+  .recordIcon {
+    width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,255,255,.55);
+  }
+  .recordIcon i { display: block; width: 9px; height: 9px; border-radius: 50%; background: #ed655d; }
+  .searchBox {
+    margin-top: 14px; height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 12px;
+    border-radius: 12px; color: #8fafaa; font-size: 12.5px;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09);
+  }
+  .searchBox kbd {
+    margin-left: auto; padding: 2px 6px; border-radius: 5px; font: 10px Consolas, monospace;
+    color: #93b6af; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09);
+  }
+  .libraryHead { margin-top: 20px; padding: 0 4px 8px; display: flex; align-items: center; }
+  .libraryHead b { font-size: 14px; letter-spacing: .3px; }
+  .libraryHead span {
+    margin-left: 8px; padding: 2px 7px; border-radius: 999px;
+    font-size: 10px; color: #9bcfc4; background: rgba(255,255,255,.07);
+  }
+  .sortHint { margin-left: auto; color: #779f9a; font-size: 10.5px; }
+  .dayLabel {
+    height: 28px; padding: 8px 5px 0; color: #7eaaa2; font-size: 11px; font-weight: 650;
+    letter-spacing: .55px; display: flex; align-items: center; gap: 7px;
+  }
+  .dayLabel::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.065); }
+  .dayLabel em { font-style: normal; color: #5f8c87; font-weight: 500; letter-spacing: 0; }
+  .sessionItem {
+    position: relative; min-height: 67px; margin: 2px 0 6px; padding: 12px 12px 10px 14px;
+    border-radius: 13px; border: 1px solid transparent;
+  }
+  .sessionItem .rowTop { display: flex; align-items: baseline; gap: 8px; }
+  .sessionTitle {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 13.5px; font-weight: 650; color: #d5e8e3; letter-spacing: .05px;
+  }
+  .sessionTime { margin-left: auto; flex: none; font-size: 10.5px; color: #84afa8; }
+  .sessionMeta { margin-top: 8px; display: flex; align-items: center; gap: 6px; color: #7da8a1; font-size: 10.5px; }
+  .miniTag {
+    display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 5px;
+    font-size: 9.5px; font-weight: 600; line-height: 1.2;
+  }
+  .miniTag.summary { color: #99d8cb; background: rgba(80,211,183,.10); }
+  .miniTag.map { color: #a4c6ed; background: rgba(114,160,226,.10); }
+  .sessionItem.active {
+    background: linear-gradient(100deg, rgba(62, 192, 164, .23), rgba(62, 192, 164, .085));
+    border-color: rgba(113, 227, 201, .36);
+    box-shadow: 0 8px 22px rgba(0,0,0,.13), inset 3px 0 0 #62dcc4;
+  }
+  .sessionItem.active .sessionTitle { color: #ffffff; font-weight: 720; }
+  .sessionItem.active .sessionTime { color: #bcebe1; }
+  .sessionItem.active .sessionMeta { color: #a8cec6; }
+  .sessionItem.active .miniTag.summary { color: #b8f6e8; background: rgba(115,235,211,.16); }
+  .sessionItem.active .miniTag.map { color: #c8e4ff; background: rgba(135,190,240,.15); }
+  .sessionItem.active::after {
+    content: ""; position: absolute; right: 10px; bottom: 11px; width: 5px; height: 5px;
+    border-radius: 50%; background: #72ebd1; box-shadow: 0 0 0 3px rgba(114,235,209,.13);
+  }
+  .sidebarFooter {
+    margin-top: auto; padding: 12px 11px; border-radius: 13px;
+    display: flex; gap: 9px; align-items: flex-start;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.075);
+  }
+  .shieldIcon {
+    width: 25px; height: 25px; flex: none; display: grid; place-items: center; border-radius: 8px;
+    color: #7de5cc; background: rgba(104,226,200,.10);
+  }
+  .footerTitle { color: #bddad4; font-size: 11px; font-weight: 650; line-height: 1.35; }
+  .footerSub { margin-top: 4px; color: #739d96; font-size: 9.5px; line-height: 1.45; }
+  .mockLabel { margin-top: 9px; text-align: center; color: #5e8982; font-size: 9.5px; letter-spacing: .35px; }
+
+  /* ── 主工作区 ───────────────────────────── */
+  .main { width: 1318px; height: 1000px; display: flex; flex-direction: column; background: #f6f4ee; }
+  .topbar {
+    height: 66px; flex: 0 0 66px; padding: 0 27px; display: flex; align-items: center;
+    justify-content: space-between; border-bottom: 1px solid #e3dfd4;
+    background: rgba(251,250,246,.92);
+  }
+  .crumb { display: flex; align-items: center; gap: 9px; color: #657b75; font-size: 12.5px; }
+  .crumbMark {
+    width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+    font-size: 16px; font-weight: 800; color: #f8fffc; background: #0a6a63;
+  }
+  .crumb b { color: #244b47; font-weight: 700; }
+  .crumb .slash { color: #b0beb8; padding: 0 2px; }
+  .topRight { display: flex; align-items: center; gap: 14px; }
+  .designBadge {
+    padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 650; letter-spacing: .2px;
+    color: #8b641e; background: #fff1cf; border: 1px solid #f1dba7;
+  }
+  .savedState { display: inline-flex; align-items: center; gap: 6px; color: #527e73; font-size: 11.5px; }
+  .savedDot { width: 6px; height: 6px; border-radius: 50%; background: #26aa84; box-shadow: 0 0 0 3px rgba(38,170,132,.11); }
+  .iconBtn {
+    width: 32px; height: 30px; border: 0; border-radius: 9px; display: grid; place-items: center;
+    color: #6f8c84; background: transparent; font-size: 18px; letter-spacing: 1px;
+  }
+  .content { flex: 1; min-height: 0; padding: 21px 28px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .sessionHead { height: 72px; flex: 0 0 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; color: #768a83; font-size: 11.5px; }
+  .donePill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px 3px 6px; border-radius: 999px;
+    color: #1a8068; font-size: 10.5px; font-weight: 700;
+    background: #e1f6ee; border: 1px solid #c4eadc;
+  }
+  .donePill i {
+    width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center;
+    font-style: normal; font-size: 9px; color: white; background: #26ad8b;
+  }
+  h1 { margin: 5px 0 0; color: #143d39; font-size: 29px; font-weight: 780; line-height: 1.25; letter-spacing: .2px; }
+  .subtitle { margin-top: 3px; color: #86978f; font-size: 11.5px; letter-spacing: .1px; }
+  .subtitle b { color: #5e7e76; font-weight: 600; }
+  .actions { display: flex; align-items: center; gap: 10px; padding-top: 10px; }
+  .btn {
+    height: 38px; padding: 0 14px; display: inline-flex; align-items: center; gap: 7px;
+    border-radius: 11px; font-size: 12px; font-weight: 650;
+  }
+  .btn.secondary { color: #496a61; background: #fffefb; border: 1px solid #d9ddd4; }
+  .btn.primary {
+    color: #f8fffc; background: linear-gradient(105deg, #0d756d, #129f91);
+    border: 1px solid #08736a; box-shadow: 0 5px 14px rgba(13,117,109,.16);
+  }
+  .workspace { flex: 1; min-height: 0; display: flex; gap: 18px; }
+
+  /* ── 总结 ──────────────────────────────── */
+  .notesPane {
+    position: relative; width: 436px; flex: 0 0 436px; overflow: hidden;
+    display: flex; flex-direction: column;
+    border-radius: 17px; border: 1px solid #dcd9ce; background: #fffefb;
+    box-shadow: 0 8px 28px rgba(53, 75, 68, .065);
+  }
+  .paneHead {
+    height: 56px; flex: 0 0 56px; padding: 0 17px 0 18px; display: flex; align-items: center; gap: 9px;
+    border-bottom: 1px solid #eee9df; background: #fffefb;
+  }
+  .paneIcon {
+    width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center; font-size: 16px;
+  }
+  .paneIcon.notes { color: #15796c; background: #e3f5ef; }
+  .paneIcon.map { color: #126e85; background: #e0f2f4; }
+  .paneTitle { font-size: 16px; font-weight: 760; color: #1d4943; letter-spacing: .15px; }
+  .versionPill {
+    padding: 3px 7px; border-radius: 999px; color: #147461; background: #e6f6ef;
+    border: 1px solid #d5eee4; font-size: 9.5px; font-weight: 680;
+  }
+  .paneCount { margin-left: auto; color: #8a9e94; font-size: 10.5px; }
+  .notesBody { position: relative; flex: 1; padding: 18px 21px 28px; overflow: hidden; }
+  .summarySection + .summarySection { margin-top: 17px; }
+  .sectionTitle {
+    display: flex; align-items: center; gap: 7px; margin: 0 0 8px;
+    color: #1a4c45; font-size: 14px; font-weight: 780; letter-spacing: .15px;
+  }
+  .sectionTitle .num {
+    width: 21px; height: 20px; border-radius: 6px; display: inline-grid; place-items: center;
+    color: #479486; background: #edf8f3; font-size: 9px; font-weight: 700; letter-spacing: -.3px;
+  }
+  .summaryText { margin: 0; color: #3e5550; font-size: 12.4px; line-height: 1.86; text-align: justify; }
+  .concept { margin: 0 0 10px; padding: 0; }
+  .concept:last-child { margin-bottom: 0; }
+  .conceptHead { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; color: #234a43; font-size: 12.4px; font-weight: 720; }
+  .conceptText { margin: 0; color: #465d57; font-size: 12.1px; line-height: 1.78; text-align: justify; }
+  .concept.selected {
+    position: relative; margin: 0 -4px 12px; padding: 10px 12px 9px 14px; border-radius: 11px;
+    border: 1px solid #8fdcca; border-left: 3px solid #119b8b;
+    background: linear-gradient(105deg, #e2f9f2 0%, #f2fdf9 68%, #fafffd 100%);
+    box-shadow: 0 4px 14px rgba(31, 154, 136, .09);
+  }
+  .concept.selected .conceptHead { color: #11655a; }
+  .linkTag {
+    display: inline-flex; align-items: center; gap: 3px; margin-left: auto; padding: 2px 6px;
+    border-radius: 999px; color: #0d776b; background: #c9f0e5; font-size: 9px; font-weight: 700; white-space: nowrap;
+  }
+  .sourceLine { margin-top: 6px; display: flex; align-items: center; gap: 5px; color: #44877b; font-size: 9.7px; }
+  .sourceLine b { font-weight: 650; color: #236f63; }
+  .concept:not(.selected) .conceptHead::before {
+    content: ""; width: 4px; height: 4px; flex: none; border-radius: 50%; background: #9bbdb3;
+  }
+  .notesFade {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 84px; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(255,254,251,0), #fffefb 86%);
+  }
+  .scrollHint {
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+    color: #557b70; background: rgba(246,252,249,.96); border: 1px solid #dbe9e2;
+    box-shadow: 0 3px 10px rgba(48,82,70,.07); font-size: 10px; white-space: nowrap;
+  }
+  .scrollTrack { position: absolute; right: 5px; top: 71px; bottom: 18px; width: 4px; border-radius: 4px; background: #f2f1ea; }
+  .scrollThumb { width: 4px; height: 152px; border-radius: 4px; background: #c5dcd3; }
+
+  /* ── 导图 ──────────────────────────────── */
+  .mapPane {
+    position: relative; flex: 1; min-width: 0; overflow: hidden;
+    display: flex; flex-direction: column;
+    border-radius: 17px; border: 1px solid #d7ddd4;
+    box-shadow: 0 8px 28px rgba(45, 75, 67, .065);
+    background: #f8fbf8;
+  }
+  .mapHead {
+    position: relative; z-index: 3; height: 56px; flex: 0 0 56px; padding: 0 15px 0 18px;
+    display: flex; align-items: center; gap: 9px;
+    border-bottom: 1px solid #e2eae3; background: rgba(255,255,252,.92);
+  }
+  .nodeCount { margin-left: 2px; color: #7a9289; font-size: 10.5px; white-space: nowrap; }
+  .linkPill {
+    margin-left: 4px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px;
+    border-radius: 999px; color: #107967; background: #e5f8f1;
+    border: 1px solid #cfece2; font-size: 9.5px; font-weight: 650; white-space: nowrap;
+  }
+  .zoomBox {
+    margin-left: auto; height: 30px; display: flex; align-items: center; overflow: hidden;
+    border-radius: 9px; border: 1px solid #d5e0d8; background: #fffefb;
+  }
+  .zoomBox button { height: 28px; min-width: 30px; border: 0; background: transparent; color: #54756d; font-size: 15px; }
+  .zoomBox button.fit { padding: 0 9px; border-left: 1px solid #e1e8e1; font-size: 10.5px; font-weight: 600; }
+  .zoomBox button.minus { border-right: 1px solid #e1e8e1; }
+  .canvas {
+    position: relative; flex: 1; min-height: 0; overflow: hidden;
+    background-color: #f6faf7;
+    background-image: radial-gradient(circle, #cddbd3 1.05px, transparent 1.15px);
+    background-size: 19px 19px;
+    cursor: grab; touch-action: none; user-select: none;
+  }
+  .canvas.dragging { cursor: grabbing; }
+  .world {
+    position: absolute; inset: 0; z-index: 1;
+    transform-origin: 0 0; will-change: transform;
+  }
+  .canvas::before {
+    content: ""; position: absolute; width: 460px; height: 360px; right: -120px; top: 40px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(70, 191, 162, .075), transparent 69%);
+  }
+  .canvas::after {
+    content: ""; position: absolute; width: 380px; height: 300px; left: 25px; bottom: -140px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(102, 138, 223, .065), transparent 69%);
+  }
+  .mapHint {
+    position: absolute; z-index: 6; top: 12px; left: 16px; display: flex; align-items: center; gap: 6px;
+    padding: 5px 9px; border-radius: 8px; color: #65877f; background: rgba(255,255,252,.88);
+    border: 1px solid #dce9e1; box-shadow: 0 2px 9px rgba(43,90,76,.045); font-size: 9.8px;
+    backdrop-filter: blur(5px);
+  }
+  .mapHint b { color: #327768; font-weight: 650; }
+  .mapHint { pointer-events: none; }
+  .mapHint .mouseGlyph { color: #178777; font-size: 12px; line-height: 1; }
+  .mapHint .dotSep { color: #b1c4bc; }
+  .wires { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
+  .node {
+    position: absolute; z-index: 2; height: 37px; padding: 0 13px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 11px; white-space: nowrap; font-size: 12.4px; font-weight: 650; letter-spacing: .05px;
+  }
+  .root {
+    left: 222px; top: 319px; width: 186px; height: 56px; z-index: 4;
+    border-radius: 15px; color: #f3fffc; font-size: 17px; font-weight: 780; letter-spacing: .35px;
+    background: linear-gradient(135deg, #0c615b 0%, #093f3f 100%);
+    border: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 11px 24px rgba(8, 69, 64, .25), inset 0 1px rgba(255,255,255,.14);
+  }
+  .root::before {
+    content: ""; width: 6px; height: 6px; margin-right: 9px; border-radius: 50%;
+    background: #6ef0d4; box-shadow: 0 0 0 4px rgba(105,238,210,.12);
+  }
+  .branch { height: 41px; font-size: 14.2px; font-weight: 750; box-shadow: 0 4px 12px rgba(38,85,72,.055); }
+  .branch.neg { left: 418px; top: 217px; width: 116px; color: #0f665c; background: #d1f4ea; border: 1px solid #62c9b6; }
+  .branch.pos { left: 91px; top: 207px; width: 112px; color: #3158a1; background: #e3ecff; border: 1px solid #8caae3; }
+  .branch.diff { left: 454px; top: 480px; width: 177px; color: #805217; background: #fff0d8; border: 1px solid #e3b676; }
+  .child { background: #fffefa; border: 1px solid #c4e0d8; color: #265e55; box-shadow: 0 2px 8px rgba(30,87,75,.045); }
+  .child.neg { border-color: #bddcd3; }
+  .child.pos { border-color: #c6d5ed; color: #385c9a; }
+  .child.diff { border-color: #ead3ae; color: #765424; }
+  .child small { color: #8aa69d; font-size: 9.5px; font-weight: 500; margin-left: 4px; }
+  .child.neg.selected {
+    z-index: 5; color: #fff; font-weight: 720; border: 2px solid #e8fff8;
+    background: linear-gradient(105deg, #0b9a89 0%, #13b3a0 100%);
+    box-shadow: 0 0 0 4px rgba(21,177,158,.19), 0 11px 23px rgba(10,128,115,.24);
+  }
+  .child.neg.selected::after {
+    content: ""; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: #caffef;
+    box-shadow: 0 0 0 3px rgba(202,255,239,.19);
+  }
+  .dim { opacity: .74; }
+  .n1 { left: 581px; top: 86px; width: 180px; }
+  .n2 { left: 572px; top: 163px; width: 190px; }
+  .n3 { left: 584px; top: 235px; width: 162px; }
+  .n4 { left: 562px; top: 302px; width: 154px; }
+  .p1 { left: 35px; top: 90px; width: 91px; }
+  .p2 { left: 168px; top: 79px; width: 104px; }
+  .p3 { left: 26px; top: 303px; width: 150px; }
+  .d1 { left: 660px; top: 441px; width: 107px; }
+  .d2 { left: 666px; top: 504px; width: 107px; }
+  .d3 { left: 625px; top: 569px; width: 107px; }
+  .d4 { left: 353px; top: 579px; width: 138px; }
+  .d5 { left: 625px; top: 632px; width: 122px; }
+  .mapBadge {
+    position: absolute; z-index: 3; bottom: 15px; left: 17px; display: flex; align-items: center; gap: 6px;
+    color: #829a92; font-size: 9.5px;
+    pointer-events: none;
+  }
+  .mapBadge i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; }
+  .linkbar {
+    position: relative; z-index: 6; height: 52px; flex: 0 0 52px; padding: 0 17px;
+    display: flex; align-items: center; gap: 9px;
+    color: #456d62; background: rgba(255,255,252,.96); border-top: 1px solid #dce8df;
+    box-shadow: 0 -3px 15px rgba(40,90,74,.035);
+  }
+  .linkSymbol {
+    width: 27px; height: 27px; border-radius: 8px; display: grid; place-items: center;
+    color: #0a8a7b; background: #e0f7ef; font-size: 14px;
+  }
+  .linkMain { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11px; }
+  .linkMain b { color: #135f53; font-weight: 720; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .linkOrigin { margin-left: auto; display: flex; align-items: center; gap: 7px; color: #5c8379; font-size: 10px; white-space: nowrap; }
+  .timeChip { padding: 3px 6px; border-radius: 6px; background: #eef7f3; color: #207e6b; font: 10px Consolas, monospace; }
+  .openOrigin { color: #0d8778; font-weight: 650; }
+  .mapFoot {
+    position: absolute; z-index: 6; right: 16px; bottom: 10px; color: #9aad9f; font-size: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brandMark">✦</div>
+      <div class="brandText">
+        <div class="brandName">课堂助教</div>
+        <div class="brandSub">DEEPSEEK CLASSROOM</div>
+      </div>
+      <div class="cloudBadge">全云端</div>
+    </div>
+
+    <button class="startBtn" type="button">
+      <span class="recordIcon"><i></i></span>
+      开始听课
+    </button>
+
+    <div class="searchBox">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+      搜索课程、主题或关键词
+      <kbd>⌘ K</kbd>
+    </div>
+
+    <div class="libraryHead">
+      <b>我的课堂</b><span>5 节</span><div class="sortHint">按日期</div>
+    </div>
+
+    <div class="dayLabel">今天 <em>12月22日 · 周二</em></div>
+    <div class="sessionItem active">
+      <div class="rowTop"><span class="sessionTitle">生理学 · 反馈调节与稳态</span><span class="sessionTime">22:20</span></div>
+      <div class="sessionMeta"><span>19:42</span><span class="miniTag summary">总结 ✓</span><span class="miniTag map">导图 ✓</span></div>
+    </div>
+    <div class="sessionItem">
+      <div class="rowTop"><span class="sessionTitle">生物化学 · 有氧呼吸</span><span class="sessionTime">14:05</span></div>
+      <div class="sessionMeta"><span>41:52</span><span class="miniTag summary">总结 ✓</span><span class="miniTag map">导图 ✓</span></div>
+    </div>
+
+    <div class="dayLabel">昨天 <em>12月21日 · 周一</em></div>
+    <div class="sessionItem">
+      <div class="rowTop"><span class="sessionTitle">药理学 · 受体与信号转导</span><span class="sessionTime">10:08</span></div>
+      <div class="sessionMeta"><span>45:10</span><span class="miniTag summary">总结 ✓</span><span class="miniTag map">导图 ✓</span></div>
+    </div>
+    <div class="sessionItem">
+      <div class="rowTop"><span class="sessionTitle">病理学 · 细胞损伤与修复</span><span class="sessionTime">08:30</span></div>
+      <div class="sessionMeta"><span>38:26</span><span class="miniTag summary">总结 ✓</span><span class="miniTag map">导图 ✓</span></div>
+    </div>
+
+    <div class="dayLabel">更早 <em>12月19日 · 周六</em></div>
+    <div class="sessionItem">
+      <div class="rowTop"><span class="sessionTitle">医学免疫学 · 抗原呈递</span><span class="sessionTime">16:40</span></div>
+      <div class="sessionMeta"><span>44:05</span><span class="miniTag summary">总结 ✓</span><span class="miniTag map">导图 ✓</span></div>
+    </div>
+
+    <div class="sidebarFooter">
+      <div class="shieldIcon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3 4.5 6v5.4c0 4.4 3 8.1 7.5 9.6 4.5-1.5 7.5-5.2 7.5-9.6V6L12 3Z"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg>
+      </div>
+      <div>
+        <div class="footerTitle">课堂记录保存在本机</div>
+        <div class="footerSub">云端负责语音识别、总结与导图生成<br>下一次打开，所有课堂都在这里</div>
+      </div>
+    </div>
+    <div class="mockLabel">UI 设计示意 · 课程内容为示例数据</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span class="crumbMark">✦</span><b>课堂工作台</b><span class="slash">/</span><span>课程回顾</span></div>
+      <div class="topRight">
+        <span class="designBadge">设计示意 · 示例数据</span>
+        <span class="savedState"><i class="savedDot"></i>云端已保存 · 22:41</span>
+        <button class="iconBtn" type="button" aria-label="更多">···</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="sessionHead">
+        <div>
+          <div class="eyebrow">
+            <span class="donePill"><i>✓</i>已完成课堂</span>
+            <span>2026年12月22日 · 周二 · 22:20</span>
+          </div>
+          <h1>反馈调节与稳态</h1>
+          <div class="subtitle"><b>生理学</b> · 19分42秒 · 35 个知识点 · 完整总结与思维导图已生成</div>
+        </div>
+        <div class="actions">
+          <button class="btn secondary" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M5 15v4.5h14V15"/></svg>
+            导出笔记
+          </button>
+          <button class="btn primary" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5c.7 4.5 3 6.8 7.5 7.5-4.5.7-6.8 3-7.5 7.5-.7-4.5-3-6.8-7.5-7.5 4.5-.7 6.8-3 7.5-7.5Z"/></svg>
+            向助教追问
+          </button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <section class="notesPane">
+          <header class="paneHead">
+            <div class="paneIcon notes">✎</div>
+            <div class="paneTitle">课堂总结</div>
+            <div class="versionPill">完整版</div>
+            <div class="paneCount">5 个章节 · 1,339 字</div>
+          </header>
+          <div class="notesBody">
+            <div class="summarySection">
+              <h2 class="sectionTitle"><span class="num">01</span>本节主线</h2>
+              <p class="summaryText">本节先纠正“减压反射只能降压”的误解，用糖皮质激素讲经典负反馈，再辨析“负反馈”与“调节”只是分类角度不同。随后用肾血流量自身调节的完整过程说明它也属于负反馈，最后转入正反馈的概念、特点和典型例子。</p>
+            </div>
+            <div class="summarySection">
+              <h2 class="sectionTitle"><span class="num">02</span>概念拆解</h2>
+              <div class="concept selected">
+                <div class="conceptHead">减压反射（降压反射）<span class="linkTag">◈ 已关联导图</span></div>
+                <p class="conceptText">动脉血压升高时，压力感受器传入冲动增多，经心血管中枢整合后使心率减慢、外周血管舒张，血压回降；属于负反馈。</p>
+                <div class="sourceLine">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+                  对应导图节点 · <b>原文 02:16</b>
+                </div>
+              </div>
+              <div class="concept">
+                <div class="conceptHead">负反馈与调节的关系</div>
+                <p class="conceptText">负反馈是反馈控制的一种；神经调节、体液调节、自身调节是另一分类角度，同一个过程可以同时属于多类。</p>
+              </div>
+              <div class="concept">
+                <div class="conceptHead">正反馈</div>
+                <p class="conceptText">反馈信息加强控制部分的活动，使系统沿原方向加速，如分娩、血液凝固。</p>
+              </div>
+            </div>
+            <div class="summarySection">
+              <h2 class="sectionTitle"><span class="num">03</span>逻辑链与步骤</h2>
+              <p class="summaryText">刺激 → 感受器 → 传入神经 → 中枢整合 → 传出神经 → 效应器 → 反馈信息回送，形成一个闭环。</p>
+            </div>
+            <div class="notesFade"></div>
+            <div class="scrollHint">继续向下滚动，查看完整 5 章 ↓</div>
+          </div>
+          <div class="scrollTrack"><div class="scrollThumb"></div></div>
+        </section>
+
+        <section class="mapPane">
+          <header class="mapHead">
+            <div class="paneIcon map">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.3"/><circle cx="18.5" cy="5.2" r="2.3"/><circle cx="18.5" cy="18.8" r="2.3"/><path d="M7.3 12h2.9c2.8 0 2.7-6.8 6-6.8M10.2 12c2.8 0 2.7 6.8 6 6.8"/></svg>
+            </div>
+            <div class="paneTitle">思维导图</div>
+            <div class="nodeCount">35 个节点</div>
+            <div class="linkPill">↗ 已与总结联动</div>
+            <div class="zoomBox"><button class="minus" type="button" aria-label="缩小" title="缩小">−</button><button type="button" aria-label="放大" title="放大">＋</button><button class="fit" type="button" aria-label="适配窗口" title="恢复全图">适配</button></div>
+          </header>
+
+          <div class="canvas">
+            <div class="mapHint"><span class="mouseGlyph">↔</span> <b>拖动平移</b><span class="dotSep">·</span><span class="mouseGlyph">⊙</span> <b>滚轮缩放</b><span class="dotSep">·</span><span style="color:#129c8b">◈</span> 点击节点，总结同步定位</div>
+            <div class="world" id="mapWorld">
+            <svg class="wires" viewBox="0 0 806 693" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="none" stroke-linecap="round">
+                <path d="M315 348 C398 348,365 238,475 236" stroke="#4cbca8" stroke-width="2.7"/>
+                <path d="M315 348 C218 348,246 229,145 228" stroke="#7fa4e5" stroke-width="2.3" opacity=".8"/>
+                <path d="M315 348 C380 348,406 500,540 500" stroke="#deb279" stroke-width="2.3" opacity=".85"/>
+                <g stroke="#55bca9" stroke-width="2.2">
+                  <path d="M531 236 C552 236,551 105,581 105"/>
+                  <path d="M531 236 C548 236,551 182,572 182"/>
+                  <path d="M531 236 C555 236,557 253,584 253"/>
+                  <path d="M531 236 C547 236,550 322,562 322"/>
+                </g>
+                <path d="M531 236 C552 236,551 105,581 105" stroke="#0b9f8e" stroke-width="3.2"/>
+                <g stroke="#8caae4" stroke-width="1.9" opacity=".76">
+                  <path d="M145 228 C131 182,80 182,80 127"/>
+                  <path d="M145 228 C171 181,215 165,215 115"/>
+                  <path d="M145 248 C145 278,100 278,100 303"/>
+                </g>
+                <g stroke="#dfb47e" stroke-width="1.9" opacity=".85">
+                  <path d="M625 500 C638 500,643 460,660 460"/>
+                  <path d="M625 500 C641 500,646 520,666 521"/>
+                  <path d="M540 500 C610 500,610 587,625 587"/>
+                  <path d="M500 521 C494 552,430 551,423 579"/>
+                  <path d="M600 521 C610 578,620 614,625 649"/>
+                </g>
+              </g>
+            </svg>
+
+            <div class="node root">反馈调节与稳态</div>
+            <div class="node branch neg">负反馈</div>
+
+            <div class="node child neg selected n1">减压反射（降压反射）</div>
+            <div class="node child neg n2">下丘脑—垂体—靶腺轴</div>
+            <div class="node child neg n3">肾血流量自身调节</div>
+            <div class="node child neg n4">体温与血压稳态</div>
+
+            <div class="dim">
+              <div class="node branch pos">正反馈</div>
+              <div class="node child pos p1">分娩</div>
+              <div class="node child pos p2">血液凝固</div>
+              <div class="node child pos p3">动作电位去极化</div>
+            </div>
+
+            <div class="dim">
+              <div class="node branch diff">调节与反馈的辨析</div>
+              <div class="node child diff d1">神经调节</div>
+              <div class="node child diff d2">体液调节</div>
+              <div class="node child diff d3">自身调节</div>
+              <div class="node child diff d4">反馈是调节的一环</div>
+              <div class="node child diff d5">分类角度不同</div>
+            </div>
+
+            </div>
+            <div class="mapBadge"><i style="background:#26ad91"></i><i style="background:#7da4e2"></i><i style="background:#e0ad6b"></i><span>当前聚焦：负反馈分支</span></div>
+          </div>
+
+          <footer class="linkbar">
+            <div class="linkSymbol">↗</div>
+            <div class="linkMain"><span>已联动定位到总结</span><b>「减压反射（降压反射）」</b></div>
+            <div class="linkOrigin"><span class="timeChip">02:16</span><span>对应原文</span><span class="openOrigin">查看 ↗</span></div>
+          </footer>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+(() => {
+  const canvas = document.querySelector('.canvas');
+  const world = document.getElementById('mapWorld');
+  const zoomIn = document.querySelector('.zoomBox button[aria-label="放大"]');
+  const zoomOut = document.querySelector('.zoomBox .minus');
+  const fit = document.querySelector('.zoomBox .fit');
+  const MIN_SCALE = 0.55;
+  const MAX_SCALE = 2.4;
+  const view = { x: 0, y: 0, scale: 1 };
+
+  function applyView() {
+    world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
+  }
+
+  function zoomAt(factor, clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+    const nextScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, view.scale * factor));
+    const ratio = nextScale / view.scale;
+    // Keep the point under the mouse cursor fixed while zooming.
+    view.x = px - (px - view.x) * ratio;
+    view.y = py - (py - view.y) * ratio;
+    view.scale = nextScale;
+    applyView();
+  }
+
+  canvas.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    let delta = event.deltaY;
+    if (event.deltaMode === 1) delta *= 16;
+    if (event.deltaMode === 2) delta *= canvas.clientHeight;
+    zoomAt(Math.exp(-delta * 0.0013), event.clientX, event.clientY);
+  }, { passive: false });
+
+  let drag = null;
+  canvas.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    drag = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    canvas.setPointerCapture(event.pointerId);
+    canvas.classList.add('dragging');
+    event.preventDefault();
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    view.x += event.clientX - drag.x;
+    view.y += event.clientY - drag.y;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    applyView();
+  });
+  function endDrag(event) {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    drag = null;
+    canvas.classList.remove('dragging');
+    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+
+  function zoomCenter(factor) {
+    const rect = canvas.getBoundingClientRect();
+    zoomAt(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  }
+  zoomIn.addEventListener('click', () => zoomCenter(1.15));
+  zoomOut.addEventListener('click', () => zoomCenter(1 / 1.15));
+  fit.addEventListener('click', () => {
+    view.x = 0; view.y = 0; view.scale = 1;
+    applyView();
+  });
+  // Read-only hook for the design review checks.
+  window.__classroomMockupView = () => ({ ...view });
+})();
+</script>
+</body>
+</html>

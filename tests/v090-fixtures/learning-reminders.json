@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "rem-syn-a-kp1",
+      "sessionId": "cloud-syn-a1-neuro",
+      "reviewVersionId": "v-neuro-manual-3",
+      "itemId": "kp1",
+      "kind": "keyPoint",
+      "textSnapshot": "反射的结构基础是反射弧，任一环节中断反射都不能完成",
+      "addedAt": 1797301200000,
+      "nextAt": 1797906000000,
+      "intervalIndex": 2,
+      "consecutiveCorrect": 2,
+      "mastered": false,
+      "lastResultAt": 1797560400000,
+      "needsRecheck": false
+    },
+    {
+      "id": "rem-syn-a-q3",
+      "sessionId": "cloud-syn-a1-neuro",
+      "reviewVersionId": "v-neuro-manual-3",
+      "itemId": "q3",
+      "kind": "quiz",
+      "textSnapshot": "在静息状态下，神经纤维膜电位的分布特点是？",
+      "addedAt": 1797301800000,
+      "nextAt": 1798261200000,
+      "intervalIndex": 3,
+      "consecutiveCorrect": 3,
+      "mastered": true,
+      "lastResultAt": 1797829200000,
+      "needsRecheck": false
+    },
+    {
+      "id": "rem-syn-b-q3",
+      "sessionId": "cloud-syn-b2-synapse",
+      "reviewVersionId": "v-synapse-manual-3",
+      "itemId": "q3",
+      "kind": "quiz",
+      "textSnapshot": "关于突触后膜上的IPSP，下列说法正确的是？",
+      "addedAt": 1797490200000,
+      "nextAt": 1797576600000,
+      "intervalIndex": 0,
+      "consecutiveCorrect": 0,
+      "mastered": false,
+      "lastResultAt": null,
+      "needsRecheck": true
+    },
+    {
+      "id": "rem-syn-b-kp1",
+      "sessionId": "cloud-syn-b2-synapse",
+      "reviewVersionId": "v-synapse-manual-3",
+      "itemId": "kp1",
+      "kind": "keyPoint",
+      "textSnapshot": "钙离子内流触发突触小泡以胞吐方式释放神经递质",
+      "addedAt": 1797559200000,
+      "nextAt": 1797819000000,
+      "intervalIndex": 1,
+      "consecutiveCorrect": 1,
+      "mastered": false,
+      "lastResultAt": 1797646200000,
+      "needsRecheck": false
+    },
+    {
+      "id": "rem-syn-b-q1",
+      "sessionId": "cloud-syn-b2-synapse",
+      "reviewVersionId": "v-synapse-manual-3",
+      "itemId": "q1",
+      "kind": "quiz",
+      "textSnapshot": "动作电位到达突触前末梢时，触发突触小泡释放递质的关键离子是？",
+      "addedAt": 1797489900000,
+      "nextAt": 1798358400000,
+      "intervalIndex": 3,
+      "consecutiveCorrect": 3,
+      "mastered": true,
+      "lastResultAt": 1797926400000,
+      "needsRecheck": false
+    }
+  ]
+}
