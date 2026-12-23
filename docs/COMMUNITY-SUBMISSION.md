@@ -2,6 +2,8 @@
 
 > 本文件是提交给 [polang233/dsh-plugin-index](https://github.com/polang233/dsh-plugin-index) 的公开材料草稿。收录由维护者人工审核；提交申请不等于已通过审查或已上架。
 
+**提交状态**：已于 2026-12-23 提交 [Issue #1259](https://github.com/polang233/dsh-plugin-index/issues/1259)，当前等待社区维护者审核。
+
 ## 推荐信息
 
 - **中文名称**：课堂助教

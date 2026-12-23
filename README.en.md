@@ -132,6 +132,10 @@ node tests/v090-ui-harness.mjs --keep-screenshots
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before a PR. Never submit real lectures, tokens, screenshots of private classes, or `.dsh` data.
 
+## Community listing
+
+Submitted for DSH Open community review: [plugin-add #1259](https://github.com/polang233/dsh-plugin-index/issues/1259). The [submission notes](docs/COMMUNITY-SUBMISSION.md) include the recommendation, intended audience, pinned Git source and screenshot captions. Listing is subject to maintainer review; submitting does not mean the plugin is already reviewed or listed.
+
 ## License
 
 [MIT](LICENSE) © 2026 Classroom Assistant contributors.

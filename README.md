@@ -142,6 +142,10 @@ node tests/v090-ui-harness.mjs --keep-screenshots
 
 贡献前请读 [CONTRIBUTING.md](CONTRIBUTING.md)。不要提交真实课堂、令牌、`.dsh` 目录或个人截图。
 
+## 社区收录
+
+已向 DSH Open 社区索引提交收录申请：[plugin-add #1259](https://github.com/polang233/dsh-plugin-index/issues/1259)。完整推荐理由、适合人群、固定 Git 版本和截图说明见 [DSH Open 收录申请材料](docs/COMMUNITY-SUBMISSION.md)。申请由维护者审核，提交申请不等于已通过审查或已上架。
+
 ## License
 
 [MIT](LICENSE) © 2026 Classroom Assistant contributors.
